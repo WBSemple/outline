@@ -1,0 +1,6 @@
+{:app/config {:name "outline"}
+
+ :handler/root {:config #ig/ref :app/config}
+
+ :server/http-kit {:handler #ig/ref :handler/root
+                   :port 3000}}

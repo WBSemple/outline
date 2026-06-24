@@ -1,0 +1,39 @@
+{:deps {org.clojure/clojure {:mvn/version "1.12.5"}
+
+        ;; config + lifecycle
+        aero/aero {:mvn/version "1.1.6"}
+        integrant/integrant {:mvn/version "1.0.1"}
+
+        ;; routing
+        metosin/reitit-ring {:mvn/version "0.10.1"}
+        metosin/reitit-malli {:mvn/version "0.10.1"}
+        metosin/reitit-middleware {:mvn/version "0.10.1"}
+        fi.metosin/reitit-openapi {:mvn/version "0.10.1"}
+        metosin/reitit-swagger-ui {:mvn/version "0.10.1"}
+        metosin/muuntaja {:mvn/version "0.6.11"}
+
+        ;; server
+        http-kit/http-kit {:mvn/version "2.8.1"}
+
+        ;; logging
+        org.clojure/tools.logging {:mvn/version "1.3.1"}
+        ch.qos.logback/logback-classic {:mvn/version "1.5.35"}
+        net.logstash.logback/logstash-logback-encoder {:mvn/version "9.0"}}
+
+ :paths ["src" "resources"]
+
+ :aliases {:dev {:extra-paths ["dev"]
+                 :extra-deps {integrant/repl {:mvn/version "0.5.1"}
+                              ring/ring-mock {:mvn/version "0.6.2"}}
+                 :jvm-opts ["-Dlogback.configurationFile=logback-dev.xml"
+                            "-DAPP_PROFILE=dev"]}
+
+           :kaocha {:extra-paths ["test"]
+                    :extra-deps {lambdaisland/kaocha {:mvn/version "1.91.1392"}
+                                 ring/ring-mock {:mvn/version "0.6.2"}}
+                    :jvm-opts ["-Dlogback.configurationFile=logback-dev.xml"
+                               "-DAPP_PROFILE=test"]
+                    :main-opts ["-m" "kaocha.runner"]}
+
+           :build {:deps {io.github.clojure/tools.build {:mvn/version "0.10.14"}}
+                   :ns-default build}}}

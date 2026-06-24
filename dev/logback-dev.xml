@@ -1,0 +1,16 @@
+<!-- Dev logging: human-friendly, colourised console output.
+     Selected via -Dlogback.configurationFile=logback-dev.xml (see :dev alias). -->
+<configuration>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder>
+      <pattern>%d{HH:mm:ss.SSS} %highlight(%-5level) [%thread] %cyan(%logger{24}) %X{request-id} - %msg%n</pattern>
+    </encoder>
+  </appender>
+
+  <root level="DEBUG">
+    <appender-ref ref="CONSOLE"/>
+  </root>
+
+  <!-- Quieten noisy libraries in dev -->
+  <logger name="org.apache.http" level="INFO"/>
+</configuration>

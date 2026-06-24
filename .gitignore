@@ -1,0 +1,7 @@
+/.idea
+/target
+/.cpcache
+/.clj-kondo/.cache
+/.lsp/.cache
+*.log
+.nrepl-port
